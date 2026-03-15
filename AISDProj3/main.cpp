@@ -1,7 +1,7 @@
 #define _CRT_SECURE_NO_WARNINGS
+#include "node.h"
+#include "xorlist.h"
 #include <string>
-#include "Wezel.h"
-#include "Lista.h"
 
 #define ACTUAL "ACTUAL"
 #define NEXT "NEXT"
@@ -18,74 +18,47 @@
 #define PRINT_BACKWARD "PRINT_BACKWARD"
 
 using namespace std;
-int main(void)
-{
-    XorList* plista = initialize_list();
+int main(void) {
+    XorList *plista = initialize_list();
     char inp[100] = {0};
-    while (scanf("%s", inp)==1)
-	{
-        if (!strcmp(inp, ACTUAL))
-        {
+    while (scanf("%s", inp) == 1) {
+        if (!strcmp(inp, ACTUAL)) {
             actual(plista);
-        }
-        else if (!strcmp(inp, NEXT))
-        {
+        } else if (!strcmp(inp, NEXT)) {
             next(plista);
-        }
-        else if (!strcmp(inp, PREV))
-        {
+        } else if (!strcmp(inp, PREV)) {
             prev(plista);
-        }
-        else if (!strcmp(inp, ADD_BEG))
-        {
+        } else if (!strcmp(inp, ADD_BEG)) {
             int n;
             scanf("%d", &n);
             add_beg(plista, n);
-        }
-        else if (!strcmp(inp, ADD_END))
-        {
+        } else if (!strcmp(inp, ADD_END)) {
             int n;
-            scanf("%d", &n); 
+            scanf("%d", &n);
             add_end(plista, n);
-        }
-        else if (!strcmp(inp, ADD_ACT))
-        {
+        } else if (!strcmp(inp, ADD_ACT)) {
             int n;
             scanf("%d", &n);
             add_act(plista, n);
-        }
-        else if (!strcmp(inp, DEL_BEG))
-        {
+        } else if (!strcmp(inp, DEL_BEG)) {
             del_beg(plista);
-        }
-        else if (!strcmp(inp, DEL_END))
-        {
+        } else if (!strcmp(inp, DEL_END)) {
             del_end(plista);
-        }
-        else if (!strcmp(inp, DEL_VAL))
-        {
+        } else if (!strcmp(inp, DEL_VAL)) {
             int n;
             scanf("%d", &n);
             del_val(plista, n);
-        }
-        else if (!strcmp(inp, DEL_ACT))
-        {
+        } else if (!strcmp(inp, DEL_ACT)) {
             del_act(plista);
-        }
-        else if (!strcmp(inp, PRINT_FORWARD))
-        {
+        } else if (!strcmp(inp, PRINT_FORWARD)) {
             print_forward(plista);
-        }
-        else if (!strcmp(inp, PRINT_BACKWARD))
-        {
+        } else if (!strcmp(inp, PRINT_BACKWARD)) {
             print_backward(plista);
+        } else {
+            printf("ERROR\n");
         }
-        else
-        {
-            printf("BLAD\n");
-        }
-	}
+    }
     delete_all(plista);
     delete plista;
-	return 0;
+    return 0;
 }
